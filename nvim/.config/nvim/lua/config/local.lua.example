@@ -1,0 +1,10 @@
+-- Copy this file to local.lua (unversioned, per-machine) and customize:
+--   cp lua/config/local.lua.example lua/config/local.lua
+--
+-- Carregado via require("config.local") com pcall (ausência é tolerada).
+-- Plugin que consome: mine-obsidian.lua. Exemplos:
+
+return {
+  obsidian_work_path = vim.fn.expand("~") .. "/Documents/obsidian/personal/",
+  nvim_theme = "mocha",
+}

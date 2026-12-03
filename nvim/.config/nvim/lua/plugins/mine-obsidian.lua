@@ -35,9 +35,9 @@ return {
           },
         },
         legacy_commands = false,
+        -- render-markdown.nvim cuida da renderizacao; ui própria conflita
         ui = {
-          ignore_conceal_warn = true,
-          enable = true,
+          enable = false,
         },
 
         -- Nomes legíveis a partir do título (sem timestamp)
@@ -53,7 +53,7 @@ return {
           alias_format = "YYYY-MM-DD-ddd",
           workdays_only = false,
           default_tags = {},
-          template = "System/Daily-Note-Template.md",
+          template = obsidian_path:gsub("/+$", "") .. "/System/Daily-Note-Template.md",
         },
 
         templates = {
@@ -63,7 +63,7 @@ return {
           time_format = "HH:mm:ss",
         },
 
-        -- Evita :Obsidian unique_note riar arquivos com timestamp
+        -- Evita :Obsidian unique_note criar arquivos com timestamp
         unique_note = {
           enabled = false,
         }

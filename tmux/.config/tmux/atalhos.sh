@@ -42,6 +42,7 @@ cat > "$HELP_FILE" <<'EOF'
 [painel]     Prefixo + o            alternar entre painéis
 [painel]     Prefixo + { / }        trocar painel de lugar (esquerda/direita)
 [painel]     Prefixo + Space        alterna o layout dos painéis
+[painel]     Prefixo + S            Liga/desliga digitação em todos os painéis (sincronizar)
 
 [resize]     Ctrl+Alt+Shift + ←/→   alarga/aperta 5 colunas
 [resize]     Ctrl+Alt+Shift + ↑/↓   aumenta/encolhe 5 linhas
@@ -49,7 +50,8 @@ cat > "$HELP_FILE" <<'EOF'
 [resize]     Prefixo + Ctrl+setas   redimensiona 1 linha/coluna (padrão tmux)
 [resize]     Prefixo + Alt+setas    redimensiona 5 linhas/colunas (padrão tmux)
 
-[mover]      Prefixo + Ctrl+J       enviar painel atual p/ outra janela (prompt)
+[mover]      Prefixo + Ctrl+j       enviar painel atual p/ outra janela (prompt)
+[mover]      Prefixo + J            puxar painel de outra janela p/ cá, lado a lado (ex: 2.1)
 [mover]      Prefixo + !            mover painel p/ janela própria (break-pane)
 [mover]      :join-pane -h -s 2.1   puxar painel 2.1 p/ cá, lado a lado
 [mover]      :join-pane -v -s 2.1   puxar painel 2.1 p/ cá, cima/baixo

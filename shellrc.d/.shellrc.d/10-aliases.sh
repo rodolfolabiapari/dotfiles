@@ -12,9 +12,12 @@ alias dls='cd "$HOME/Downloads"'
 alias docs='cd "$HOME/Documents"'
 alias dt='cd "$HOME/Desktop"'
 alias fvim='nvim $(fzf -m --preview="bat --color=always {}")'
+alias gcm="git checkout master"
+alias gcmpl="git checkout master && git pull"
 alias gco="git checkout"
 alias g="git "
 alias G="git "
+alias gpl="git pull"
 alias grpe="grep"
 alias grp="grep"
 alias gst="git status"
@@ -34,6 +37,7 @@ alias nvim_unmerged='nvim $(git diff --name-only --diff-filter=U)'
 alias oc="env KUBECTL_COMMAND=oc kubecolor"
 alias pwc='pwd | pbcopy'
 alias ':q'=exit
+alias ':Q'=exit
 alias 'q'=exit
 alias quit=exit
 alias rg='rg -i '

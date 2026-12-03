@@ -28,7 +28,7 @@ local diff_spec = {
     { "dp", desc = "Diff Put (to other window)" },
     { "d2o", desc = "Fugitive: pegar o lado HEAD (merge: seu | rebase: a master)" },
     { "d3o", desc = "Fugitive: pegar o outro lado (merge: master | rebase: seu commit)" },
-    { "d?", desc = "mergetool: use :diffget LO (HEAD) | BA | RE (outro lado); no rebase inverte" },
+    { "d?", desc = "mergetool: use :diffget LO (HEAD) | BA (base) | RE (outro lado); no rebase inverte" },
     { "[c", desc = "Previous change" },
     { "]c", desc = "Next change" },
     { "[C", desc = "Previous change (no wrap)" },
@@ -42,13 +42,20 @@ local function register_diff_spec()
   require("which-key").add(diff_spec, { create = false })
 end
 
+-- vim.list_extend só aceita duas listas
+local function build_spec()
+  local spec = vim.deepcopy(surround_spec)
+  vim.list_extend(spec, vim.deepcopy(diff_spec))
+  return spec
+end
+
 return {
   {
     "folke/which-key.nvim",
     optional = true,
     opts_extend = { "spec" },
     opts = {
-      spec = vim.list_extend(vim.deepcopy(surround_spec), diff_spec),
+      spec = build_spec(),
     },
     init = function()
       vim.api.nvim_create_autocmd({ "OptionSet", "WinEnter" }, {

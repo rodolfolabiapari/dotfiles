@@ -1,10 +1,4 @@
 -- snacks.nvim: coleção de funcionalidades modulares do LazyVim:
--- - dashboard (tela inicial), indent (guias), picker (busca tipo Telescope),
--- - lazygit (<space>gg), notifier (notificações estilo VSCode),
--- - zen/zoom (<space>zz / <space>zm), scratchpad (<space>zs),
--- - statuscolumn (número+git na margem), rename (<space>cR),
--- - words (]] / [[ para pular referências), terminal, toggle, etc.
--- Scroll animations desligado (snacks-animated-scrolling-off.lua).
 
 return {
   {
@@ -41,6 +35,18 @@ return {
       zen = { enabled = true },
     },
     keys = {
+      -- Removido pois disputa com o vim-fugitive.
+      { "<leader>gs", false },
+      { "<leader>gd", false },
+      { "<leader>gD", false },
+      { "<leader>gS", false },
+      {
+        "<leader>fH",
+        function()
+          require("snacks").picker.files({ hidden = true, ignored = true })
+        end,
+        desc = "Find Files (hidden + ignored)",
+      },
       {
         "<leader>zz",
         function()

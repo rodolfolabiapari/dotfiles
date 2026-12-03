@@ -8,7 +8,7 @@ end
 return {
   {
     "folke/tokyonight.nvim",
-    priotity = 1000,
+    priority = 1000,
   },
   {
     "LazyVim/LazyVim",

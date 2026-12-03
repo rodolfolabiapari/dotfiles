@@ -1,0 +1,10 @@
+# Copy to local and customize — per-machine git identity / signing.
+# Este arquivo não é versionado; o config principal inclui `local`.
+
+[user]
+  name = Seu Nome Aqui
+  email = voce@exemplo.com
+  signingkey = ~/.ssh/sua_chave.pub
+
+[gpg]
+  format = ssh

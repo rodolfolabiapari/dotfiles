@@ -1,73 +1,87 @@
-# -*- mode:toml; tab-width=2; ident-tabs-mode=0; -*-
+# -*- mode:toml; tab-width=2; indent-tabs-mode=0; -*-
 # vim:ft=toml
 
 # =============================================================================
 # User configuration
+# =============================================================================
 [user]
   name = Rodolfo Labiapari Mansur Guimaraes
-  email = rodolfolabiapari@gmail.com
-  signingkey = E240754FEDFB405556D82A173A0990FAE12D319E
 
-# [gpg]
-#   format = ssh
+[gpg]
+  format = ssh
 
 [commit]
-  gpgsign = true           # Assina commits com minha chave GPG
-  verbose = true           # Include diff comment in commit message template
+  # Assina commits com minha chave SSH
+  gpgsign = true
+  # Include diff comment in commit message template
+  verbose = true
 
 # =============================================================================
 # Core Git Configuration
+# =============================================================================
 [core]
   editor = nvim
   pager = less
   preloadindex = true
   ignorecase = true
-	quotePath = false        # exibe os icones e emojis ao inves de ASCII
+  # exibe os icones e emojis ao inves de ASCII
+  quotePath = false
 
 [rerere]
-  enabled = true           # Record and reuse conflict resolutions
-  autoupdate = true        # Apply stored conflict resolutions automatically
+  # Record and reuse conflict resolutions
+  enabled = true
+  # Apply stored conflict resolutions automatically
+  autoupdate = true
 
 [column]
   ui = auto
 
 [tag]
-  sort = -version:refname  # Sort version numbers as you would expect
-
-[init]
-  defaultBranch = master
+  # Sort version numbers as you would expect
+  sort = -version:refname
 
 # =============================================================================
 # Credentials
+# =============================================================================
 [credential]
+  # Salva credencial para nao ficar pedindo sempre
   helper = store
 
 # =============================================================================
 # diff e difftool
+# =============================================================================
 [diff]
   tool = nvimdiff
-  algorithm = histogram    # Clearer diffs on moved/edited lines
-  colorMoved = plain       # Highlight moved blocks in diffs
-  mnemonicPrefix = true    # More intuitive refs in diff output
+  # Olha pacotes ao invés de linhas inteiras
+  algorithm = histogram
+  colorMoved = default
+  # More intuitive refs in diff output
+  mnemonicPrefix = true
 
+# Diff tool configuration
 [difftool]
+  # Allow exit with `:cq` or `:cquit`
   trustExitCode = true
   prompt = false
 
 [difftool "nvimdiff"]
   cmd = nvim -d \"$REMOTE\" \"$LOCAL\"
 
+# Pager configuration for git diff
 [pager]
   diff =
 
 # =============================================================================
-# Merge e Rebse
+# Merge e Rebase Configurations
+# =============================================================================
 [merge]
-  conflitcstyle = zdiff3
+  conflictstyle = zdiff3
   log = false
-  ff = true # ff nao faz merge em divergencias, ideal para rebase. Se atrapalhar, colocar false.
+  # ff nao faz merge em divergencias, ideal para rebase. Se atrapalhar, colocar false.
+  ff = true
   tool = nvimdiff
 
+# Define configuracoes para mergetool
 [mergetool]
   prompt = false
   keepBackup = false
@@ -78,36 +92,40 @@
 
 [rebase]
   autoStash = true
-  autoSquash = true
-  updateRefs = false # o true move outras branchs no rebase
+  autosquash = true
+  # o true move outras branchs no rebase
+  updateRefs = false
 
 [pull]
-  rebase = true            # Rebase (instead of merge) on pull
+  rebase = true
   ff = only
 
 # =============================================================================
-# Push, Branch e Fetch
+# Push, Branch, Fetch
+# =============================================================================
 [push]
   default = current
-  autoSetupRemote = true   # Automatically set upstream branch on push
+  autoSetupRemote = true
 
 [remote]
   pushDefault = origin
 
 [branch]
   autosetupmode = always
-  sort = -committerdate    # Sort branches by most recent commit first
+  # Sort branches by most recent commit first
+  sort = -committerdate
 
 [fetch]
   prune = true
 
 # =============================================================================
-# 
+# Help, status, init e http
+# =============================================================================
 [help]
   autocorrect = true
 
-[column]
-  ui = auto                # Output in columns when possible
+[init]
+  defaultBranch = master
 
 [http]
   cookiefile = ~/.gitcookies
@@ -118,18 +136,11 @@
   showUntrackedFiles = all
   submoduleSummary = true
 
-
 # =============================================================================
-# Includes
+# Includes (caminhos relativos a este arquivo)
+# alias/message ficam no repo; local é por máquina (não versionado)
+# =============================================================================
 [include]
   path = alias
   path = message
-
-[includeIf "gitdir:~/g/l/"]
-  path = lxp
-
-[includeIf "gitdir:~/g/r/"]
-  path = personal
-
-[includeIf "gitdir:~/g/i/"]
-  path = t2
+  path = local

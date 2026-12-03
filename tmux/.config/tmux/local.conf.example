@@ -1,0 +1,7 @@
+# Copy to local.conf and customize — per-machine tmux overrides.
+# Carregado pelo tmux.conf via `source-file -q`, de modo que um arquivo
+# ausente é tolerado.
+
+# Exemplo:
+# set -g @msg_join "Painel movido (local)"
+# bind -n M-n new-window -c "#{pane_current_path}"

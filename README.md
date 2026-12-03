@@ -86,4 +86,34 @@ git pull
 make stow    # re-create or refresh symlinks
 ```
 
-deve ficar em `~/.dotfiles` para o `make stow` usar o `~` como destinkkkk
+> O repositório deve ficar em `~/.dotfiles` para o `make stow` apontar os symlinks para `$HOME`.
+
+## Arquivos locais por máquina (não versionados)
+
+Configurações que variam de máquina para máquina vivem em arquivos lado a lado com os
+versionados, mas **não são commitados** (estão no `.gitignore`). Eles são carregados
+automaticamente pelos configs correspondentes:
+
+| Arquivo local | Onde é carregado | Conteúdo típico |
+|---------------|------------------|-----------------|
+| `git/.config/git/local` | incluído por `git config` (`[include] path = local`) | `user.name`, `user.email`, `user.signingkey` |
+| `tmux/.config/tmux/local.conf` | `source-file -q` no `tmux.conf` | atalhos/binds da máquina |
+| `nvim/.config/nvim/lua/config/local.lua` | `require("config.local")` nos plugins | caminhos/vaults do obsidian, etc. |
+| `shellrc.d/.shellrc.d/99-local.sh` | bash + shellrc | secrets, `export` de ambiente |
+| `bash/.bashrc.d/99-local.bashrc` | `.bashrc` | overrides do bash |
+| `zsh/.zshrc.d/99-local.zsh` | `.zshrc` | overrides do zsh |
+
+Para criar um arquivo local novo:
+
+1. Acrescente a entrada correspondente no `.gitignore`.
+2. Faça o config "donos" carregá-lo tolerando ausência (ex.: `source-file -q`, `[[ -f ... ]]`, `pcall`).
+3. Crie o arquivo local na sua máquina e rode `make stow` se ele estiver em um pacote stowed.
+
+Cada arquivo local tem um modelo versionado `*.example` ao lado
+(por exemplo `git/.config/git/local.example`, `tmux/.config/tmux/local.conf.example`).
+Copie o modelo e personalize na sua máquina:
+
+```bash
+cp git/.config/git/local.example git/.config/git/local
+cp tmux/.config/tmux/local.conf.example tmux/.config/tmux/local.conf
+```

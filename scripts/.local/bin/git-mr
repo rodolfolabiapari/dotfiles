@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# git-mr: faz push do branch atual criando um Merge Request (GitLab push options)
+# Uso: git-mr [branch-target] [titulo-do-MR]
+# Ex.: git-mr                # cria MR do branch atual para master
+#      git-mr main           # cria MR para a branch main
+#      git-mr main "minha feat"  # com título personalizado
+
+branch="$(git rev-parse --abbrev-ref HEAD)"
+target="${1:-master}"
+title="${2:-$branch}"
+
+echo "→ Branch atual: $branch"
+echo "→ MR target:    $target"
+echo "→ Título:       $title"
+echo "→ Fazendo push com push options para criar o MR..."
+
+git push -u origin "$branch" \
+  -o merge_request.create \
+  -o merge_request.target="$target" \
+  -o merge_request.title="$title"
+
+echo "✓ Push concluído. MR criado (veja a URL na saída do push)."

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Imprime o load de 1 min só quando ele é maior que o número de núcleos
+export LC_ALL=C
+case "$(uname)" in
+  Darwin)
+    load=$(sysctl -n vm.loadavg | awk '{print $2}')
+    cores=$(sysctl -n hw.ncpu) ;;
+  *)
+    load=$(cut -d' ' -f1 /proc/loadavg)
+    cores=$(nproc) ;;
+esac
+awk -v l="$load" -v c="$cores" 'BEGIN { if (l >= c) printf "%.2f", l }'

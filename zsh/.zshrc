@@ -41,6 +41,11 @@ if command -v ${cmd} >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
 fi
 
+# Sobrescreve o /etc/zshrc
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY
+
 # busca no histórico pelo prefixo digitado
 autoload -U up-line-or-beginning-search
 autoload -U down-line-or-beginning-search
