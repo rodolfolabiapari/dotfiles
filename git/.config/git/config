@@ -22,6 +22,7 @@
   pager = less
   preloadindex = true
   ignorecase = true
+	quotePath = false        # exibe os icones e emojis ao inves de ASCII
 
 [rerere]
   enabled = true           # Record and reuse conflict resolutions
