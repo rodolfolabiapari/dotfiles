@@ -25,3 +25,35 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.spelllang = { "pt", "en" }
   end,
 })
+
+-- Fecha a dashboard do snacks quando um arquivo real é aberto.
+-- O fugitive (e outros fluxos que abrem splits) cria janelas novas sem
+-- reposicionar a dashboard, deixando-a órfã na janela original.
+-- bwipeout (nvim_buf_delete) em vez de só fechar a janela: dispara o
+-- BufWipeout do snacks, que remove o augroup do WinResized — evita
+-- "Invalid window id" se a janela da dashboard for redimensionada depois.
+vim.api.nvim_create_autocmd("BufEnter", {
+  group = vim.api.nvim_create_augroup("mine_close_dashboard", { clear = true }),
+  callback = function(ev)
+    local buf = ev.buf
+    -- Só fecha ao entrar em arquivo real, não na própria dashboard
+    if vim.bo[buf].ft == "snacks_dashboard" or vim.bo[buf].buftype ~= "" then
+      return
+    end
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+      local wbuf = vim.api.nvim_win_get_buf(win)
+      if vim.bo[wbuf].ft == "snacks_dashboard" then
+        -- Remove primeiro os resize-hooks do snacks: ao fechar a janela, o
+        -- WinResized interno tenta ler `self.win` (invalid window id).
+        pcall(vim.api.nvim_clear_autocmds, {
+          group = "snacks_dashboard",
+          event = { "WinResized", "VimResized" },
+        })
+        -- bwipeout (não só fechar a janela): dispara o BufWipeout do snacks,
+        -- que limpa o augroup restante e evita janelas órfãs.
+        vim.api.nvim_win_close(win, true)
+        pcall(vim.api.nvim_buf_delete, wbuf, { force = true })
+      end
+    end
+  end,
+})
