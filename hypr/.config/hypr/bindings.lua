@@ -50,3 +50,9 @@ o.bind("SUPER + SHIFT + L", "Swap right", hl.dsp.window.swap({ direction = "r" }
 
 hl.unbind("PRINT")
 o.bind("PRINT", "Screenshot (Flameshot)", "flameshot screen -e -n $(hyprctl monitors -j | jq 'map(select(.focused == true)) | .[0].id')")
+-- Dictation keys from before Alt + Space and Right Alt became the defaults.
+-- Remove these lines to give the keys back to applications.
+if o.dictation_installed and o.dictation_installed() then
+  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+end
