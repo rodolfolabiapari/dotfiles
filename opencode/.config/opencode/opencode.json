@@ -2,7 +2,6 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode-go/deepseek-v4.1-flash",
   "permissions": [
-    { "action": "external_directory", "resource": "$HOME/Documents/obsidian/personal/*", "effect": "allow" },
     { "action": "external_directory", "resource": "$HOME/Documents/obsidian/personal/private/*", "effect": "deny" },
 
     { "action": "read", "resource": "*", "effect": "allow" },
@@ -15,18 +14,45 @@
     { "action": "edit", "resource": "*", "effect": "allow" },
     { "action": "edit", "resource": "*/private/*", "effect": "deny" },
 
-    { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "git status *", "effect": "allow" },
-    { "action": "shell", "resource": "git diff *", "effect": "allow" },
-    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "allow" },
+
     { "action": "shell", "resource": "ansible*", "effect": "ask" },
     { "action": "shell", "resource": "ansible-playbook *--syntax-check*", "effect": "allow" },
     { "action": "shell", "resource": "ansible-playbook *--check*", "effect": "allow" },
     { "action": "shell", "resource": "ansible-lint *", "effect": "allow" },
     { "action": "shell", "resource": "ansible-vault *", "effect": "allow" },
+
+    { "action": "shell", "resource": "*sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "*doas *", "effect": "deny" },
+    { "action": "shell", "resource": "*su *", "effect": "deny" },
+
+    { "action": "shell", "resource": "*systemctl stop *", "effect": "deny" },
+    { "action": "shell", "resource": "*systemctl disable *", "effect": "deny" },
+    { "action": "shell", "resource": "*systemctl mask *", "effect": "deny" },
+    { "action": "shell", "resource": "*systemctl reboot*", "effect": "deny" },
+    { "action": "shell", "resource": "*systemctl poweroff*", "effect": "deny" },
+    { "action": "shell", "resource": "*shutdown*", "effect": "deny" },
+    { "action": "shell", "resource": "*reboot*", "effect": "deny" },
+    { "action": "shell", "resource": "*poweroff*", "effect": "deny" },
+
+    { "action": "shell", "resource": "*mkfs*", "effect": "deny" },
+    { "action": "shell", "resource": "*fdisk *", "effect": "deny" },
+    { "action": "shell", "resource": "*parted *", "effect": "deny" },
+    { "action": "shell", "resource": "*wipefs *", "effect": "deny" },
+    { "action": "shell", "resource": "*dd *of=/dev/*", "effect": "deny" },
+    { "action": "shell", "resource": "*rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "*rm -rf ~*", "effect": "deny" },
+
+    { "action": "shell", "resource": "*git reset --hard*", "effect": "deny" },
+    { "action": "shell", "resource": "*git clean -*f*", "effect": "deny" },
+    { "action": "shell", "resource": "*git push*", "effect": "deny" },
+    { "action": "shell", "resource": "*git branch -D*", "effect": "deny" },
+    { "action": "shell", "resource": "*git checkout -- .*", "effect": "deny" },
+    { "action": "shell", "resource": "*git restore .*", "effect": "deny" },
+    { "action": "shell", "resource": "*git stash clear*", "effect": "deny" },
+
+    { "action": "shell", "resource": "*cat *.env*", "effect": "deny" },
     { "action": "shell", "resource": "*private*", "effect": "deny" }
   ],
-  "plugins": [
-    "rtk"
-  ]
+  "plugins": ["rtk"]
 }

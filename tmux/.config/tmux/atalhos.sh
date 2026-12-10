@@ -70,6 +70,10 @@ cat > "$HELP_FILE" <<'EOF'
 [sessao]     tmux new -s nome       criar sessão nova por nome (shell)
 [sessao]     tmux ls                listar sessões (shell)
 
+[agente]     Prefixo + O            abre o agente em pane (~/src/home-repo)
+[agente]     ai                     abre o agente no workspace (shell)
+[agente]     AGENT_CMD              escolhe o agente da máquina (90-local.sh / 99-local.sh)
+
 [persistir]  Prefixo + Ctrl+s       salvar o ambiente agora (resurrect)
 [persistir]  Prefixo + Ctrl+r       restaurar o último save
 [persistir]  Prefixo + I            instalar plugins (TPM)
