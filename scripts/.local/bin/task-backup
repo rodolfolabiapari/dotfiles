@@ -30,8 +30,10 @@ git add tasks.json
 if git diff --cached --quiet; then
   [ "$quiet" = "--quiet" ] || printf 'task-backup: nada mudou desde o último backup\n'
 else
+  # commit.gpgsign global usa a chave pessoal (com passphrase), que não existe
+  # no ambiente do systemd; o snapshot não precisa de assinatura.
   git -c user.name="task-backup" -c user.email="task-backup@localhost" \
-    commit -q -m "task backup: $(date +%F)"
+    -c commit.gpgsign=false commit -q -m "task backup: $(date +%F)"
   [ "$quiet" = "--quiet" ] || printf 'task-backup: commit criado em %s\n' "$repo"
 fi
 

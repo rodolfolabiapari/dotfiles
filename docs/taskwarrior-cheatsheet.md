@@ -65,6 +65,15 @@ tsummary    # progresso por projeto
 tcalendar   # visão de calendário
 ```
 
+## Backup
+
+```bash
+tbackup                          # export + commit local + push para tasks/taskwarrior-backup
+```
+
+O timer `task-backup.timer` roda sozinho todo dia às 12h. Falha de push não
+derruba o backup local; o próximo envio recupera.
+
 ## Aprender
 
 ```bash
