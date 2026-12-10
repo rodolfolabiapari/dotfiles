@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# tmux-plugins — instala/atualiza o TPM e os plugins declarados no tmux.conf.
+#
+# Equivale a `prefixo + I` (instalar) e `prefixo + U` (atualizar), sem precisar
+# abrir o tmux. Os plugins ficam em ~/.tmux/plugins, conforme o
+# TMUX_PLUGIN_MANAGER_PATH definido no tmux.conf.
+
+TPM_DIR="$HOME/.tmux/plugins/tpm"
+TMUX_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"
+TPM_REPO="https://github.com/tmux-plugins/tpm"
+
+info() { printf '  → %s\n' "$*"; }
+ok()   { printf '  ✓ %s\n' "$*"; }
+die()  { printf '  ✗ %s\n' "$*" >&2; exit 1; }
+
+has() { command -v "$1" >/dev/null 2>&1; }
+
+usage() {
+  cat <<'EOF'
+Usage: tmux-plugins [--update]
+
+  (sem argumento)  clona/atualiza o TPM e instala os plugins que faltam
+  --update         atualiza o TPM e todos os plugins já instalados
+  -h, --help       mostra esta ajuda
+
+Pré-requisitos: git, tmux e ~/.config/tmux/tmux.conf já stowado.
+EOF
+}
+
+server_running() { tmux list-sessions >/dev/null 2>&1; }
+
+reload_config() {
+  server_running || return 0
+  tmux source-file "$TMUX_CONF" >/dev/null 2>&1 || return 0
+  ok "configuração recarregada no servidor tmux"
+}
+
+# ── argumentos ────────────────────────────────────────────────────────────────
+
+case "${1:-}" in
+  -h | --help) usage; exit 0 ;;
+  "") ;;
+  --update) ;;
+  *) die "opção inválida: $1 (use --help)" ;;
+esac
+
+# ── pré-requisitos ────────────────────────────────────────────────────────────
+
+has git  || die "git não encontrado — instale o git primeiro"
+has tmux || die "tmux não encontrado — instale o tmux primeiro"
+[ -f "$TMUX_CONF" ] || die "$TMUX_CONF não existe — rode 'make stow' antes"
+
+grep -Eq '^[[:space:]]*set(-option)?[[:space:]]+-g[[:space:]]+@plugin' "$TMUX_CONF" \
+  || die "nenhum 'set -g @plugin' em $TMUX_CONF"
+
+# ── TPM ───────────────────────────────────────────────────────────────────────
+
+if [ ! -d "$TPM_DIR/.git" ]; then
+  info "clonando TPM em $TPM_DIR"
+  mkdir -p "$(dirname "$TPM_DIR")"
+  git clone --depth 1 "$TPM_REPO" "$TPM_DIR" >/dev/null
+  ok "TPM instalado"
+else
+  info "atualizando TPM"
+  if git -C "$TPM_DIR" pull --ff-only --quiet; then
+    ok "TPM atualizado"
+  else
+    info "pull do TPM falhou — seguindo com a versão local"
+  fi
+fi
+
+[ -x "$TPM_DIR/bin/install_plugins" ] \
+  || die "TPM incompleto: $TPM_DIR/bin/install_plugins não encontrado"
+
+# ── plugins ───────────────────────────────────────────────────────────────────
+
+# Recarrega antes para o servidor em execução conhecer o TPM e o
+# TMUX_PLUGIN_MANAGER_PATH; o install_plugins lê a lista de @plugin do arquivo.
+reload_config
+
+info "instalando plugins declarados em $TMUX_CONF"
+"$TPM_DIR/bin/install_plugins"
+
+if [ "${1:-}" = "--update" ]; then
+  info "atualizando todos os plugins"
+  "$TPM_DIR/bin/update_plugins" all
+fi
+
+# Recarrega de novo para o tmux passar a usar os plugins recém-baixados.
+reload_config
+
+echo
+ok "pronto"
+printf '  TPM:     %s\n' "$TPM_DIR"
+printf '  plugins: %s\n' "$HOME/.tmux/plugins"
+printf '  saves:   %s\n' "$HOME/.tmux/resurrect"
+echo "  reinicie o tmux ou use prefixo + q para carregar os plugins"

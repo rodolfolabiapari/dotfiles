@@ -70,6 +70,15 @@ cat > "$HELP_FILE" <<'EOF'
 [sessao]     tmux new -s nome       criar sessão nova por nome (shell)
 [sessao]     tmux ls                listar sessões (shell)
 
+[persistir]  Prefixo + Ctrl+s       salvar o ambiente agora (resurrect)
+[persistir]  Prefixo + Ctrl+r       restaurar o último save
+[persistir]  Prefixo + I            instalar plugins (TPM)
+[persistir]  Prefixo + U            atualizar plugins (TPM)
+[persistir]  Prefixo + Alt+u        remover plugins não usados (TPM)
+[persistir]  tmux-plugins           instalar TPM + plugins (shell)
+[persistir]  tmux-plugins --update  atualizar todos os plugins (shell)
+[persistir]  ~/.tmux/resurrect/     onde os saves ficam (a cada 15 min)
+
 [popup]      Prefixo + Ctrl+b       editar ~/.bashrc (nvim) em popup
 [popup]      Prefixo + Ctrl+t       terminal bash temporário em popup
 [popup]      Prefixo + Ctrl+o       abrir Obsidian (README.md) em popup
@@ -93,7 +102,7 @@ EOF
 if command -v gum >/dev/null 2>&1; then
   gum filter \
     --header "Atalhos do tmux   |   Prefixo: Ctrl+Space   |   digite p/ filtrar" \
-    --placeholder "ex: resize, janela, split, sessão" \
+    --placeholder "ex: resize, split, sessão, salvar" \
     --prompt "> " \
     --indicator "›" \
     --fuzzy < "$HELP_FILE"
