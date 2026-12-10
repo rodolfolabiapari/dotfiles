@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openrouter/deepseek/deepseek-v4-flash-0731",
+  "model": "opencode-go/deepseek-v4.1-flash",
   "permissions": [
     { "action": "external_directory", "resource": "$HOME/Documents/obsidian/personal/*", "effect": "allow" },
     { "action": "external_directory", "resource": "$HOME/Documents/obsidian/personal/private/*", "effect": "deny" },
@@ -19,7 +19,14 @@
     { "action": "shell", "resource": "git status *", "effect": "allow" },
     { "action": "shell", "resource": "git diff *", "effect": "allow" },
     { "action": "shell", "resource": "git log *", "effect": "allow" },
-    { "action": "shell", "resource": "ansible*", "effect": "deny" },
+    { "action": "shell", "resource": "ansible*", "effect": "ask" },
+    { "action": "shell", "resource": "ansible-playbook *--syntax-check*", "effect": "allow" },
+    { "action": "shell", "resource": "ansible-playbook *--check*", "effect": "allow" },
+    { "action": "shell", "resource": "ansible-lint *", "effect": "allow" },
+    { "action": "shell", "resource": "ansible-vault *", "effect": "allow" },
     { "action": "shell", "resource": "*private*", "effect": "deny" }
+  ],
+  "plugins": [
+    "rtk"
   ]
 }

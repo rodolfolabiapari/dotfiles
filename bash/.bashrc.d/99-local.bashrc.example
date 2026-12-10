@@ -1,4 +1,1 @@
-# Copy to 99-local.bashrc and customize for machine-specific overrides
-
-# export X_TOKEN="..."
-# export SECRET_Y="..."
+# Use ~/.shellrc.d/ instead this file
