@@ -15,6 +15,15 @@ tquick()   { task quick "$@"; }
 tsomeday() { task someday "$@"; }
 treview()  { task review "$@"; }
 
+# Relatórios extras
+trecurring()  { task recurring "$@"; }
+twaiting()    { task waiting "$@"; }
+tblocked()    { task blocked "$@"; }
+tready()      { task ready "$@"; }
+toverdue()    { task overdue "$@"; }
+tcompleted()  { task completed "$@"; }
+tactive()     { task active "$@"; }
+
 # Ciclo de vida
 tstart()    { task start "$@"; }
 tstop()     { task stop "$@"; }
@@ -35,6 +44,10 @@ tconfig()   { task config "$@"; }
 tcalendar() { task calendar "$@"; }
 tsummary()  { task summary "$@"; }
 thistory()  { task history.monthly "$@"; }
+tshow()        { task show "$@"; }
+tcalc()        { task calc "$@"; }
+tdiagnostics() { task diagnostics "$@"; }
+texport()      { task export "$@"; }
 tman()      { man task; }
 
 # Placar: pendentes x concluídas na semana corrente

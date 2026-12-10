@@ -63,6 +63,14 @@ treview     # revisão semanal completa
 tstats      # pendentes x concluídas nesta semana
 tsummary    # progresso por projeto
 tcalendar   # visão de calendário
+
+trecurring  # templates de tarefas recorrentes
+twaiting    # escondidas por wait: até a data
+tblocked    # bloqueadas por depends
+tready      # prontas para fazer
+toverdue    # atrasadas
+tcompleted  # concluídas (diferente de tdone, que conclui)
+tactive     # em andamento (start)
 ```
 
 ## Backup
@@ -80,10 +88,14 @@ derruba o backup local; o próximo envio recupera.
 thelp                            # esta colinha
 tman                             # man task
 tconfig                          # ver/alterar configuração
+tshow                            # configuração efetiva (somente leitura)
 tprojects                        # projetos existentes
 ttags                            # tags existentes
 tcount                           # quantas tarefas batem com um filtro
 thistory                         # histórico mensal
+tcalc 2025-02-11T18:23:21Z       # calculadora de datas (não cria tarefa)
+tdiagnostics                     # diagnóstico do banco
+texport                          # dump JSON (é o que o tbackup usa)
 ```
 
 ## Ritual
