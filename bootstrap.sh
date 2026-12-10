@@ -133,6 +133,16 @@ for pkg in "${ALL_PACKAGES[@]}"; do
   fi
 done
 
+# ── agent skills ──────────────────────────────────────────────────────────────
+
+echo
+info "Setting up agent skills..."
+if [ -x "$DOTFILES/agents.sh" ]; then
+  "$DOTFILES/agents.sh" || err "agent skills setup failed"
+else
+  info "skipping agent skills (agents.sh not found)"
+fi
+
 echo
 echo "Done. All dotfiles stowed to ~"
 echo "Start a new shell or source your rc file to pick up changes."

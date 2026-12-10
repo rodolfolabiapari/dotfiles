@@ -30,7 +30,7 @@ else
 STOW_FLAGS :=
 endif
 
-.PHONY: help stow stow-dry unstow rehome restow list export-lists
+.PHONY: help stow stow-dry agents unstow rehome restow list export-lists
 
 ## help: Show this help
 help:
@@ -47,6 +47,10 @@ stow:
 ## stow-dry: Simulate stow (same as make DRYRUN=1 stow)
 stow-dry:
 	@$(MAKE) DRYRUN=1 stow
+
+## agents: Link private home-repo skills and install external agent skills
+agents:
+	@$(DOTFILES)/agents.sh
 
 ## unstow: Remove all symlinks (unstow everything)
 unstow:
