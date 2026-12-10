@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Exporta todas as tarefas do Taskwarrior para um repositório git local.
+# Exporta todas as tarefas do Taskwarrior para um repositório git local e,
+# se houver remote, envia para o Forgejo (tasks/taskwarrior-backup).
+# Deploy key: ~/.ssh/forgejo_taskwarrior (read-write, só nesse repo).
 # Uso: task-backup [--quiet]
 set -euo pipefail
 
@@ -27,9 +29,22 @@ cd "$repo"
 git add tasks.json
 if git diff --cached --quiet; then
   [ "$quiet" = "--quiet" ] || printf 'task-backup: nada mudou desde o último backup\n'
-  exit 0
+else
+  git -c user.name="task-backup" -c user.email="task-backup@localhost" \
+    commit -q -m "task backup: $(date +%F)"
+  [ "$quiet" = "--quiet" ] || printf 'task-backup: commit criado em %s\n' "$repo"
 fi
 
-git -c user.name="task-backup" -c user.email="task-backup@localhost" \
-  commit -q -m "task backup: $(date +%F)"
-[ "$quiet" = "--quiet" ] || printf 'task-backup: commit criado em %s\n' "$repo"
+# Push best-effort: o commit local é o backup; o Forgejo é a cópia remota.
+# Falha de rede/chave não derruba o backup local — o próximo push recupera.
+if git remote get-url origin >/dev/null 2>&1; then
+  key="$HOME/.ssh/forgejo_taskwarrior"
+  if [ -f "$key" ]; then
+    export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+  fi
+  if git push --quiet origin HEAD:master; then
+    [ "$quiet" = "--quiet" ] || printf 'task-backup: enviado para origin\n'
+  else
+    printf 'task-backup: push falhou (commit local preservado)\n' >&2
+  fi
+fi
