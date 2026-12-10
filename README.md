@@ -39,6 +39,7 @@ cd ~/.dotfiles
 | `ghostty` | `~/.config/ghostty/` | ✓ |
 | `omarchy` | `~/.config/omarchy/` | Arch only |
 | `btop` | `~/.config/btop/` | Linux only |
+| `systemd` | `~/.config/systemd/user/` (units de usuário) | Linux only |
 
 ## Daily workflow
 

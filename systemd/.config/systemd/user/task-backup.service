@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup do Taskwarrior (export JSON + git)
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/task-backup --quiet

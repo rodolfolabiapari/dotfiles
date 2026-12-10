@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Exporta todas as tarefas do Taskwarrior para um repositório git local.
+# Uso: task-backup [--quiet]
+set -euo pipefail
+
+repo="${TASK_BACKUP_REPO:-$HOME/g/r/rlmg/taskwarrior-backup}"
+quiet="${1:-}"
+
+mkdir -p "$repo"
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+
+if ! task export > "$tmp"; then
+  printf 'task-backup: falha no task export\n' >&2
+  exit 1
+fi
+if [ ! -s "$tmp" ]; then
+  printf 'task-backup: export vazio, abortando\n' >&2
+  exit 1
+fi
+mv "$tmp" "$repo/tasks.json"
+trap - EXIT
+
+cd "$repo"
+[ -d .git ] || git init -q
+
+git add tasks.json
+if git diff --cached --quiet; then
+  [ "$quiet" = "--quiet" ] || printf 'task-backup: nada mudou desde o último backup\n'
+  exit 0
+fi
+
+git -c user.name="task-backup" -c user.email="task-backup@localhost" \
+  commit -q -m "task backup: $(date +%F)"
+[ "$quiet" = "--quiet" ] || printf 'task-backup: commit criado em %s\n' "$repo"
