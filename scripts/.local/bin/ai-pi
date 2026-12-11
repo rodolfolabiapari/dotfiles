@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# TUI connected to the OPI OpenCode server.
+#
+# The client sends its cwd as the session location and validates that the
+# directory exists locally. Run from the local home-repo; the container mounts
+# the Pi home-repo at the same absolute path (/home/rodolfo/src/home-repo).
+set -euo pipefail
+
+server="${OPENCODE_SERVER:-https://opencode.0xfjara.duckdns.org}"
+local_dir="${OPENCODE_LOCAL_DIR:-$HOME/src/home-repo}"
+
+cd "$local_dir"
+exec env OPENCODE_PASSWORD="$(pass show homelab/opencode-server)" \
+  opencode --server "$server" "$@"
