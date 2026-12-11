@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# TUI connected to the OPI OpenCode server at the Pi workspace.
+#
+# The OpenCode client sends its working directory as the session location, so
+# the TUI must be started with the server-side path. Subcommands such as `run`
+# are not supported here: the directory would be parsed as part of the message.
+set -euo pipefail
+
+server="${OPENCODE_SERVER:-https://opencode.0xfjara.duckdns.org}"
+dir="${OPENCODE_REMOTE_DIR:-/home/opencode/src/repos/home-repo}"
+
+exec env OPENCODE_PASSWORD="$(pass show homelab/opencode-server)" \
+  opencode --server "$server" "$@" "$dir"
