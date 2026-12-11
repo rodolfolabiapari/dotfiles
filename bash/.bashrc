@@ -35,10 +35,12 @@ fi
 
 # Override z to auto-pushd (popd support)
 z() {
-  local oldpwd
+  local oldpwd rc
   oldpwd="$(pwd)"
   __zoxide_z "$@"
+  rc=$?
   [[ $(pwd) != "$oldpwd" ]] && pushd -n "$oldpwd" >/dev/null 2>&1
+  return $rc
 }
 
 cmd="starship"

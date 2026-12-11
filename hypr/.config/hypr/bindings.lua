@@ -24,11 +24,21 @@ hl.unbind("SUPER + J")
 hl.unbind("SUPER + K")
 -- ORIGINAL: SUPER + L was "Toggle workspace layout"
 hl.unbind("SUPER + L")
+-- ORIGINAL: SUPER + CTRL + K was "Herdr keybindings"
+-- (movido para SUPER + ALT + H, liberando SUPER + CTRL + K para o menu de
+-- keybindings; o Herdr nao e usado, mas o menu padrao continuava nessa tecla)
+hl.unbind("SUPER + CTRL + K")
+o.bind("SUPER + ALT + H", "Herdr keybindings", "omarchy-menu-herdr-keybindings")
+-- ORIGINAL: SUPER + CTRL + L was "Lock system"
+-- (movido para SUPER + CTRL + SHIFT + L, liberando SUPER + CTRL + L para
+-- alternar o layout do workspace)
+hl.unbind("SUPER + CTRL + L")
+o.bind("SUPER + CTRL + SHIFT + L", "Lock system", "omarchy-system-lock")
 
 -- Remapped (CTRL + same letter preserves mnemonic)
 o.bind("SUPER + CTRL + J", "Toggle window split", hl.dsp.layout("togglesplit"))
-o.bind("SUPER + CTRL + K", "Keybindings", "omarchy-menu-keybindings")
-o.bind("SUPER + CTRL + L", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
+o.rebind("SUPER + CTRL + K", "Keybindings", "omarchy-menu-keybindings")
+o.rebind("SUPER + CTRL + L", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 
 -- Focus movement (HJKL)
 o.bind("SUPER + H", "Focus left", hl.dsp.focus({ direction = "l" }))
