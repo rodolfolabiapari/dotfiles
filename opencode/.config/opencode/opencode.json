@@ -48,11 +48,13 @@
     { "action": "shell", "resource": "*git push*master*", "effect": "deny" },
     { "action": "shell", "resource": "*git push*--all*", "effect": "deny" },
     { "action": "shell", "resource": "*git push*--mirror*", "effect": "deny" },
-    { "action": "shell", "resource": "*git push", "effect": "deny" },
-    { "action": "shell", "resource": "*git push*origin", "effect": "deny" },
-    { "action": "shell", "resource": "*git push -f", "effect": "deny" },
-    { "action": "shell", "resource": "*git push --force", "effect": "deny" },
-    { "action": "shell", "resource": "*git push --force-with-lease", "effect": "deny" },
+    { "action": "shell", "resource": "*git push*", "effect": "deny" },
+
+    { "action": "shell", "resource": "*git push origin agent/*", "effect": "allow" },
+    { "action": "shell", "resource": "*git push -u origin agent/*", "effect": "allow" },
+    { "action": "shell", "resource": "*git push --force-with-lease origin agent/*", "effect": "allow" },
+
+    { "action": "shell", "resource": "*git push*master*", "effect": "deny" },
     { "action": "shell", "resource": "*git branch -D*", "effect": "deny" },
     { "action": "shell", "resource": "*git checkout -- .*", "effect": "deny" },
     { "action": "shell", "resource": "*git restore .*", "effect": "deny" },
