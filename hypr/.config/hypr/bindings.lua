@@ -52,6 +52,13 @@ o.bind("SUPER + SHIFT + J", "Swap down",  hl.dsp.window.swap({ direction = "d" }
 o.bind("SUPER + SHIFT + K", "Swap up",    hl.dsp.window.swap({ direction = "u" }))
 o.bind("SUPER + SHIFT + L", "Swap right", hl.dsp.window.swap({ direction = "r" }))
 
+-- Move window to monitor (CTRL + ALT + HJKL), follows the window
+-- ORIGINAL: SUPER + SHIFT + CTRL + <arrow keys>, which needs FN on this board.
+o.bind("SUPER + CTRL + ALT + H", "Move window to left monitor",  o.workspaces.move_window_to_monitor("l"))
+o.bind("SUPER + CTRL + ALT + J", "Move window to down monitor",  o.workspaces.move_window_to_monitor("d"))
+o.bind("SUPER + CTRL + ALT + K", "Move window to up monitor",    o.workspaces.move_window_to_monitor("u"))
+o.bind("SUPER + CTRL + ALT + L", "Move window to right monitor", o.workspaces.move_window_to_monitor("r"))
+
 
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- Flameshot (replaces default Omarchy screenshot on PRINT key)
