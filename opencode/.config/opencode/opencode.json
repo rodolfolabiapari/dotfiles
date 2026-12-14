@@ -46,16 +46,14 @@
 
     { "action": "shell", "resource": "*git reset --hard*", "effect": "deny" },
     { "action": "shell", "resource": "*git clean -*f*", "effect": "deny" },
-    { "action": "shell", "resource": "*git push*master*", "effect": "deny" },
-    { "action": "shell", "resource": "*git push*--all*", "effect": "deny" },
-    { "action": "shell", "resource": "*git push*--mirror*", "effect": "deny" },
-    { "action": "shell", "resource": "*git push*", "effect": "deny" },
+    { "action": "shell", "resource": "*git push*", "effect": "ask" },
 
     { "action": "shell", "resource": "*git push origin agent/*", "effect": "allow" },
     { "action": "shell", "resource": "*git push -u origin agent/*", "effect": "allow" },
     { "action": "shell", "resource": "*git push --force-with-lease origin agent/*", "effect": "allow" },
+    { "action": "shell", "resource": "*git push origin v*", "effect": "allow" },
+    { "action": "shell", "resource": "*scripts/release-ponto-bot*", "effect": "allow" },
 
-    { "action": "shell", "resource": "*git push*master*", "effect": "deny" },
     { "action": "shell", "resource": "*git branch -D*", "effect": "deny" },
     { "action": "shell", "resource": "*git checkout -- .*", "effect": "deny" },
     { "action": "shell", "resource": "*git restore .*", "effect": "deny" },
