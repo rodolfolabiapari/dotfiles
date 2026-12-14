@@ -69,5 +69,19 @@
   ],
   "plugins": [
     { "package": "/home/rodolfo/.dotfiles/opencode/.config/opencode/plugins/rtk" }
-  ]
+  ],
+
+  "mcp": {
+    "servers": {
+      "graphify": {
+        "type": "local",
+        "command": [
+          "/usr/bin/python3",
+          "-m",
+          "graphify.serve",
+          "/home/rodolfo/.graphify/global-graph.json"
+        ]
+      }
+    }
+  }
 }
