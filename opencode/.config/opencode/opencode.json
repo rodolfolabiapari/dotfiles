@@ -60,7 +60,9 @@
     { "action": "shell", "resource": "*git stash clear*", "effect": "deny" },
 
     { "action": "shell", "resource": "*cat *.env*", "effect": "deny" },
-    { "action": "shell", "resource": "*private*", "effect": "deny" }
+    { "action": "shell", "resource": "*private/*", "effect": "deny" },
+    { "action": "shell", "resource": "*/private", "effect": "deny" },
+    { "action": "shell", "resource": "* private", "effect": "deny" }
   ],
   "plugins": [
     { "package": "/home/rodolfo/.dotfiles/opencode/.config/opencode/plugins/rtk" }
