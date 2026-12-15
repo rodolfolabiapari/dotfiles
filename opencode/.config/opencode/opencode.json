@@ -52,6 +52,9 @@
     { "action": "shell", "resource": "*git push -u origin agent/*", "effect": "allow" },
     { "action": "shell", "resource": "*git push --force-with-lease origin agent/*", "effect": "allow" },
     { "action": "shell", "resource": "*git push origin v*", "effect": "allow" },
+    { "action": "shell", "resource": "*git push github agent/*", "effect": "allow" },
+    { "action": "shell", "resource": "*git push -u github agent/*", "effect": "allow" },
+    { "action": "shell", "resource": "*git push --force-with-lease github agent/*", "effect": "allow" },
     { "action": "shell", "resource": "*scripts/release-ponto-bot*", "effect": "allow" },
 
     { "action": "shell", "resource": "*git branch -D*", "effect": "deny" },
