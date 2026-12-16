@@ -22,3 +22,21 @@ ai() {
   fi
   ( builtin cd "$dir" && exec "${AGENT_CMD:-opencode}" "$@" )
 }
+
+# Abre no nvim, um por aba, os arquivos escolhidos no fzf.
+# Função (não alias) porque `nvim $(fzf ...)` faz word splitting: nomes com
+# espaço viram vários argumentos e abrem várias abas.
+fvim() {
+  local files=()
+  mapfile -d '' files < <(fzf -m --print0 --preview="bat --color=always {}")
+  (( ${#files[@]} )) || return 0
+  nvim -p "${files[@]}"
+}
+
+# Arquivos em conflito do merge, um por aba. Mesmo motivo do fvim.
+nvim_unmerged() {
+  local files=()
+  mapfile -d '' files < <(git diff --name-only --diff-filter=U -z)
+  (( ${#files[@]} )) || { printf 'nvim_unmerged: nada em conflito\n' >&2; return 1; }
+  nvim -p "${files[@]}"
+}

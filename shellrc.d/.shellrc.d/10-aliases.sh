@@ -11,7 +11,6 @@ alias cp='cp -v'
 alias dls='cd "$HOME/Downloads"'
 alias docs='cd "$HOME/Documents"'
 alias dt='cd "$HOME/Desktop"'
-alias fvim='nvim $(fzf -m --preview="bat --color=always {}")'
 alias gcm="git checkout master"
 alias gcmpl="git checkout master && git pull"
 alias gco="git checkout"
@@ -33,7 +32,6 @@ alias neovim=nvim
 alias nowdate='date +"%Y-%m-%d"'
 alias now='date +"%Y-%m-%dT%H:%M:%S"'
 alias nowtime='date +"%T"'
-alias nvim_unmerged='nvim $(git diff --name-only --diff-filter=U)'
 alias oc="env KUBECTL_COMMAND=oc kubecolor"
 alias pwc='pwd | pbcopy'
 alias ':q'=exit
