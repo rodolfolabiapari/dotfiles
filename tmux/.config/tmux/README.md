@@ -95,6 +95,42 @@ Limitações:
 Atenção: com `capture-pane-contents` ligado, o que estiver visível nos painéis
 vai para o disco. Evite deixar segredos (`pass`, tokens) na tela.
 
+## Redimensionar painéis
+
+Resize de 5 células:
+
+| Chord | Observação |
+|-------|------------|
+| `Ctrl+Alt+Shift + setas` | original |
+| `Ctrl+Alt+Shift + hjkl` | versão vim, sem FN |
+| `Prefixo + Alt + setas` | default do tmux |
+| `Prefixo + Alt + hjkl` | versão vim, duas etapas |
+| `Prefixo + Ctrl + setas` | default do tmux, 1 célula |
+
+`Ctrl+Alt+hjkl` navega entre painéis; adicionando Shift redimensiona. Por isso os
+dois convivem: `CSI 104;7u` (`Ctrl+Alt+h`) casa com a navegação e `CSI 104;8u`
+(`Ctrl+Alt+Shift+h`) casa com o resize.
+
+`prefixo + hjkl` puro não é usado porque `prefixo + l` é `last-window` (default
+do tmux). A versão com prefixo usa `Prefixo + Alt + hjkl`.
+
+### Codificação de teclas estendidas (kitty + tmux)
+
+Chords de 3 modificadores só são reconhecíveis porque o kitty envia o protocolo
+estendido e o tmux decodifica. Ao adicionar novos bindings, lembrar:
+
+- O kitty codifica o modificador como `1 + bitmask` (shift=1, alt=2, ctrl=4) e
+  usa o codepoint da tecla não-shiftada. Exemplo: `Ctrl+Alt+Shift+h` →
+  `CSI 104;8u` (`1+1+2+4`).
+- O tmux (`extended-keys-format csi-u`) usa a mesma codificação 1-based: faz
+  `modifiers--` antes de aplicar os bits. `CSI 104;7u` é `Ctrl+Alt+h`, não
+  `Ctrl+Alt+Shift+h`.
+- O client precisa ter `extkeys` em `client_termfeatures`. No kitty, isso vem de
+  `TERM=xterm-kitty`, `set -g extended-keys on` e
+  `set -ag terminal-features "xterm-kitty:extkeys"`.
+- Verificação: `tmux list-clients -F '#{client_termfeatures}'` e
+  `tmux list-keys -T root | grep C-M-S`.
+
 ## Onde ficam os arquivos
 
 | Caminho | Conteúdo |

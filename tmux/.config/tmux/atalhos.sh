@@ -47,6 +47,7 @@ cat > "$HELP_FILE" <<'EOF'
 [resize]     Ctrl+Alt+Shift + ←/→   alarga/aperta 5 colunas
 [resize]     Ctrl+Alt+Shift + ↑/↓   aumenta/encolhe 5 linhas
 [resize]     Ctrl+Alt+Shift + hjkl  mesmo redimensionamento via vim
+[resize]     Prefixo + Alt+hjkl     redimensiona 5 linhas/colunas via vim
 [resize]     Prefixo + Ctrl+setas   redimensiona 1 linha/coluna (padrão tmux)
 [resize]     Prefixo + Alt+setas    redimensiona 5 linhas/colunas (padrão tmux)
 
