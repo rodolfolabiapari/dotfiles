@@ -52,7 +52,11 @@ alias vi=nvim
 alias vmi=nvim
 alias vm='mv -v'
 alias vm=nvim
-alias watch='viddy --exec '
+# viddy as a drop-in `watch` on Linux and macOS. Do NOT use `--exec`: it skips
+# `sh -c`, so quoted commands (`watch 'ls | grep x'`) fail with ENOENT.
+# viddy defaults to `sh -c`, like GNU watch; keep the viddy config free of a
+# platform-specific `shell` (see docs/viddy.md in home-repo).
+alias watch='viddy'
 
 if command -v kubecolor >/dev/null 2>&1; then
   alias kubectl=kubecolor

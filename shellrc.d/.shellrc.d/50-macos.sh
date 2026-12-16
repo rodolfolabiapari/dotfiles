@@ -2,7 +2,7 @@
 
 alias cat="bat --paging=never --style=-header,-grid"
 alias less="bat --paging=always --style=-header,-grid"
-alias watch="viddy"
+# `watch` is defined once in 10-aliases.sh for both platforms.
 
 export PATH=$PATH:/Library/Apple/usr/bin
 export PATH=$PATH:/Library/Frameworks/Python.framework/Versions/3.7/bin
