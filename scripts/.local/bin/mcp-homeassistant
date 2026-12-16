@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Home Assistant MCP: read-only config/template/history/trace inspection.
+set -euo pipefail
+
+TOKEN=$(/usr/bin/pass show homelab/homeassistant/api-key 2>/dev/null | head -n1) || {
+  echo "mcp-homeassistant: missing pass entry homelab/homeassistant/api-key" >&2
+  exit 1
+}
+[ -n "$TOKEN" ] || {
+  echo "mcp-homeassistant: empty token in pass entry homelab/homeassistant/api-key" >&2
+  exit 1
+}
+
+export HASS_URL="${HASS_URL:-https://ha.0xfjara.duckdns.org}"
+export HASS_TOKEN="$TOKEN"
+export HASS_READ_ONLY="${HASS_READ_ONLY:-true}"
+export HASS_TOOLSETS="${HASS_TOOLSETS:-entities,system,templates,history,diagnostics,registry,statistics,integrations}"
+
+NPX="${NPX:-$(command -v npx || true)}"
+[ -n "$NPX" ] || {
+  echo "mcp-homeassistant: npx not found (install Node.js)" >&2
+  exit 1
+}
+
+# Read-only toolset only: no call_service/set_state/fire_event and no
+# automation, script, dashboard or registry writes.
+exec "$NPX" -y '@orellbuehler/homeassistant-mcp@1.2.0'
