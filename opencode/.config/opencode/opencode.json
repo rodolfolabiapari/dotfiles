@@ -65,7 +65,14 @@
     { "action": "shell", "resource": "*cat *.env*", "effect": "deny" },
     { "action": "shell", "resource": "*private/*", "effect": "deny" },
     { "action": "shell", "resource": "*/private", "effect": "deny" },
-    { "action": "shell", "resource": "* private", "effect": "deny" }
+    { "action": "shell", "resource": "* private", "effect": "deny" },
+
+    { "action": "grafana_*", "resource": "*", "effect": "allow" },
+    { "action": "forgejo_*", "resource": "*", "effect": "allow" },
+    { "action": "homeassistant_*", "resource": "*", "effect": "allow" },
+    { "action": "context7_*", "resource": "*", "effect": "allow" },
+    { "action": "opencode_list_mcp_resources", "resource": "*", "effect": "allow" },
+    { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "allow" }
   ],
   "plugins": [
     { "package": "/home/rodolfo/.dotfiles/opencode/.config/opencode/plugins/rtk" }
@@ -81,6 +88,22 @@
           "graphify.serve",
           "/home/rodolfo/.graphify/global-graph.json"
         ]
+      },
+      "grafana": {
+        "type": "local",
+        "command": ["/home/rodolfo/.local/bin/mcp-grafana"]
+      },
+      "forgejo": {
+        "type": "local",
+        "command": ["/home/rodolfo/.local/bin/mcp-forgejo"]
+      },
+      "homeassistant": {
+        "type": "local",
+        "command": ["/home/rodolfo/.local/bin/mcp-homeassistant"]
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
       }
     }
   }

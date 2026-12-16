@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Forgejo MCP: repositories, issues, pull requests and Actions.
+set -euo pipefail
+
+TOKEN=$(/usr/bin/pass show homelab/forgejo/mcp-token 2>/dev/null | head -n1) || {
+  echo "mcp-forgejo: missing pass entry homelab/forgejo/mcp-token" >&2
+  exit 1
+}
+[ -n "$TOKEN" ] || {
+  echo "mcp-forgejo: empty token in pass entry homelab/forgejo/mcp-token" >&2
+  exit 1
+}
+
+export FORGEJO_URL="${FORGEJO_URL:-https://git.0xfjara.duckdns.org}"
+export FORGEJO_ACCESS_TOKEN="$TOKEN"
+
+BIN="${FORGEJO_MCP_BIN:-$(command -v forgejo-mcp || true)}"
+if [ -z "$BIN" ]; then
+  for candidate in \
+    "$HOME/.local/share/mcp-bin/forgejo-mcp" \
+    "$HOME/go/bin/forgejo-mcp" \
+    "$HOME/go/work/bin/forgejo-mcp"; do
+    if [ -x "$candidate" ]; then
+      BIN="$candidate"
+      break
+    fi
+  done
+fi
+[ -n "$BIN" ] && [ -x "$BIN" ] || {
+  echo "mcp-forgejo: forgejo-mcp not found" >&2
+  echo "install: GOBIN=\$HOME/.local/share/mcp-bin go install git.b4mad.industries/agentic-forges/forgejo-mcp/v3@latest" >&2
+  exit 1
+}
+
+# The pass token is read-only (read:repository, read:issue, read:user,
+# read:organization), so write tools fail at the Forgejo API.
+exec "$BIN" --transport stdio --url "$FORGEJO_URL"

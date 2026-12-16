@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Grafana MCP (read-only): dashboards, alerting and VictoriaMetrics queries.
+set -euo pipefail
+
+TOKEN=$(/usr/bin/pass show homelab/grafana/mcp-token 2>/dev/null | head -n1) || {
+  echo "mcp-grafana: missing pass entry homelab/grafana/mcp-token" >&2
+  exit 1
+}
+[ -n "$TOKEN" ] || {
+  echo "mcp-grafana: empty token in pass entry homelab/grafana/mcp-token" >&2
+  exit 1
+}
+
+export GRAFANA_URL="${GRAFANA_URL:-https://grafana.0xfjara.duckdns.org}"
+export GRAFANA_SERVICE_ACCOUNT_TOKEN="$TOKEN"
+
+UVX="${UVX:-$(command -v uvx || true)}"
+[ -n "$UVX" ] || UVX="$HOME/.local/bin/uvx"
+[ -x "$UVX" ] || {
+  echo "mcp-grafana: uvx not found (install uv)" >&2
+  exit 1
+}
+
+# --disable-write keeps Grafana changes out of the agent's reach; dashboards
+# are Git Sync managed and must not be edited through this MCP.
+exec "$UVX" --from 'mcp-grafana==2.7.0' mcp-grafana \
+  --disable-write \
+  --usage-stats disabled
