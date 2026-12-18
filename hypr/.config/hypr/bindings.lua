@@ -73,6 +73,11 @@ if o.dictation_installed and o.dictation_installed() then
   o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Quick terminal: kitty flutuante (liga/desliga) no workspace especial quickterm
+-- A janela é criada sob demanda em hyprland.lua (app-id quickterm)
+-- ═══════════════════════════════════════════════════════════════════════════════
+o.bind("SUPER + ALT + T", "Kitty flutuante (quick)", hl.dsp.workspace.toggle_special("quickterm"))
 -- omarchy-which-key:begin
 local omarchy_which_key_codes = {
   [37] = { name = "ctrl_1", bit = 4 },
