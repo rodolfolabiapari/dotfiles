@@ -1,22 +1,45 @@
 {
   "bar": {
-    "centerAnchor": "omarchy.clock",
+    "background": "glassy",
     "layout": {
       "center": [
         {
-          "id": "omarchy.indicators"
-        },
-        {
-          "id": "omarchy.clock",
           "format": "ddd d MMM HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy  h:mm:ss AP",
+          "id": "omarchy.clock",
           "verticalFormat": "HH:mm:ss"
-        },
+        }
+      ],
+      "centerBegin": [
         {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Sao Paulo",
+              "zone": "America/Sao_Paulo"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            },
+            {
+              "name": "Dubai",
+              "zone": "Asia/Dubai"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            },
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            }
+          ],
           "id": "omarchy.elsewhen"
-        },
-        {
-          "id": "omarchy.keyboard-layout"
         },
         {
           "id": "omarchy.weather"
@@ -30,12 +53,21 @@
           "id": "omarchy.menu"
         },
         {
-          "id": "omarchy.workspaces"
+          "id": "lucasjr76.workspace-icons"
         }
       ],
       "right": [
         {
           "id": "omarchy.tray"
+        },
+        {
+          "id": "huacnlee.which-key"
+        },
+        {
+          "id": "io.github.vuhungthang.monitor-studio"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
         },
         {
           "id": "quickshell.spotify"
@@ -44,7 +76,12 @@
           "id": "omarchy.tailscale"
         },
         {
-          "id": "omarchy.agents"
+          "id": "omarchy.agents",
+          "providers": {
+            "openrouter": {
+              "enabled": false
+            }
+          }
         },
         {
           "id": "omarchy.bluetooth"
@@ -53,23 +90,31 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
-          "id": "omarchy.monitor"
-        },
-        {
-          "id": "omarchy.power"
+          "id": "omarchy.power",
+          "showPercentage": true
         }
-      ]
+      ],
+      "tray": []
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
+  },
+  "dock": {
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
     "screensaver": 150
   },
-  "plugins": [],
+  "plugins": [
+    {
+      "id": "fkcodes.key-promoter"
+    }
+  ],
   "version": 1
 }
