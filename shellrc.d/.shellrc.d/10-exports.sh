@@ -47,4 +47,6 @@ export PATH=$PATH:/usr/sbin
 export ZSH=$HOME/.oh-my-zsh
 
 ## Evals
-eval "$(try init ~/src/tries)"
+if command -v try >/dev/null 2>&1; then
+  eval "$(try init ~/src/tries)"
+fi

@@ -3,7 +3,15 @@
 # The private repo URL is intentionally not stored here (public repo).
 set -euo pipefail
 
-HOME_REPO_DIR="${HOME_REPO_DIR:-$HOME/src/home-repo}"
+if [ -z "${HOME_REPO_DIR:-}" ]; then
+  for candidate in "$HOME/src/repos/home-repo" "$HOME/src/home-repo"; do
+    if [ -x "$candidate/install.sh" ]; then
+      HOME_REPO_DIR="$candidate"
+      break
+    fi
+  done
+  HOME_REPO_DIR="${HOME_REPO_DIR:-$HOME/src/repos/home-repo}"
+fi
 SKILLS_REPO="mattpocock/skills"
 # codex's global skills dir is ~/.agents/skills, the canonical external set.
 SKILLS_AGENT="${SKILLS_AGENT:-codex}"

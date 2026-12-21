@@ -2,7 +2,12 @@
 # Forgejo MCP: repositories, issues, pull requests and Actions.
 set -euo pipefail
 
-TOKEN=$(/usr/bin/pass show homelab/forgejo/mcp-token 2>/dev/null | head -n1) || {
+PASS_BIN="${PASS_BIN:-$(command -v pass || true)}"
+[ -n "$PASS_BIN" ] && [ -x "$PASS_BIN" ] || {
+  echo "mcp-forgejo: pass not found" >&2
+  exit 1
+}
+TOKEN=$("$PASS_BIN" show homelab/forgejo/mcp-token 2>/dev/null | head -n1) || {
   echo "mcp-forgejo: missing pass entry homelab/forgejo/mcp-token" >&2
   exit 1
 }
