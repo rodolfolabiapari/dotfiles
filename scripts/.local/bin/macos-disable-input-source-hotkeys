@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# macos-disable-input-source-hotkeys — libera Ctrl+Space / Ctrl+Option+Space
+# no macOS.
+#
+# O macOS usa Ctrl+Space e Ctrl+Option+Space como atalhos globais de troca de
+# fonte de entrada (Input Sources). Quando estão ativos, o keydown é capturado
+# pelo WindowServer antes de chegar ao terminal (ex.: kitty -> tmux com prefixo
+# C-Space). Desabilitar no plist via `defaults` não basta: o WindowServer só
+# solta o atalho depois de `activateSettings -u` (ou logout/login).
+#
+# Este script é idempotente e deve ser rodado manualmente, uma vez por Mac.
+# Ele altera apenas os ids 60 e 61 de com.apple.symbolichotkeys.
+
+PB=/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings
+PY="$(command -v python3 || true)"
+
+info() { printf '  → %s\n' "$*"; }
+ok()   { printf '  ✓ %s\n' "$*"; }
+die()  { printf '  ✗ %s\n' "$*" >&2; exit 1; }
+
+usage() {
+  cat <<'EOF'
+Usage: macos-disable-input-source-hotkeys [--help]
+
+Desabilita os atalhos globais de Input Sources do macOS:
+  - Ctrl+Space          (id 60 — Select the previous input source)
+  - Ctrl+Option+Space   (id 61 — Select next source in input menu)
+
+Aplica com activateSettings -u, sem precisar de logout/reboot.
+Rode manualmente uma vez por Mac; Ctrl+b continua como prefixo alternativo
+do tmux.
+EOF
+}
+
+case "${1:-}" in
+  -h | --help) usage; exit 0 ;;
+  "") ;;
+  *) die "opção inválida: $1 (use --help)" ;;
+esac
+
+[ "$(uname -s)" = Darwin ] || die "este script só roda no macOS"
+[ -x "$PB" ] || die "não encontrado: $PB"
+[ -n "$PY" ] || die "python3 não encontrado — instale as Command Line Tools (xcode-select --install)"
+
+TMP="$(mktemp "${TMPDIR:-/tmp}/symbolichotkeys.XXXXXX")"
+trap 'rm -f "$TMP"' EXIT
+
+info "lendo com.apple.symbolichotkeys..."
+defaults export com.apple.symbolichotkeys "$TMP"
+
+CHANGED="$("$PY" - "$TMP" <<'PY'
+import plistlib
+import sys
+
+path = sys.argv[1]
+with open(path, 'rb') as f:
+    data = plistlib.load(f)
+
+entries = data.setdefault('AppleSymbolicHotKeys', {})
+defaults = {
+    '60': (32, 49, 262144),   # Ctrl+Space
+    '61': (32, 49, 786432),   # Ctrl+Option+Space
+}
+changed = []
+for key in ('60', '61'):
+    entry = entries.get(key)
+    if not isinstance(entry, dict):
+        entry = {}
+        entries[key] = entry
+    if 'value' not in entry:
+        entry['value'] = {
+            'type': 'standard',
+            'parameters': list(defaults[key]),
+        }
+    if entry.get('enabled') is not False:
+        entry['enabled'] = False
+        changed.append(key)
+
+if changed:
+    with open(path, 'wb') as f:
+        plistlib.dump(data, f)
+
+print(','.join(changed))
+PY
+)"
+
+if [ -n "$CHANGED" ]; then
+  defaults import com.apple.symbolichotkeys "$TMP"
+  defaults read com.apple.symbolichotkeys >/dev/null
+  ok "ids desabilitados: ${CHANGED//,/, }"
+else
+  ok "ids 60 e 61 já estavam desabilitados"
+fi
+
+info "aplicando com activateSettings -u..."
+"$PB" -u
+ok "WindowServer recarregou os atalhos simbólicos"
+
+# Confere o estado persistido dos dois ids.
+"$PY" - <<'PY'
+import plistlib
+import subprocess
+import sys
+
+raw = subprocess.check_output(['defaults', 'export', 'com.apple.symbolichotkeys', '-'])
+data = plistlib.loads(raw)
+entries = data.get('AppleSymbolicHotKeys', {})
+bad = [k for k in ('60', '61') if entries.get(k, {}).get('enabled') is not False]
+if bad:
+    print('  ✗ ids ainda habilitados: ' + ', '.join(bad), file=sys.stderr)
+    sys.exit(1)
+print('  ✓ com.apple.symbolichotkeys: ids 60 e 61 com enabled = 0')
+PY
+
+ok "pronto — teste Ctrl+Space no terminal (kitty/tmux); Ctrl+b segue como fallback"
