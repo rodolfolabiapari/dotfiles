@@ -2,7 +2,12 @@
 # Grafana MCP (read-only): dashboards, alerting and VictoriaMetrics queries.
 set -euo pipefail
 
-TOKEN=$(/usr/bin/pass show homelab/grafana/mcp-token 2>/dev/null | head -n1) || {
+PASS_BIN="${PASS_BIN:-$(command -v pass || true)}"
+[ -n "$PASS_BIN" ] && [ -x "$PASS_BIN" ] || {
+  echo "mcp-grafana: pass not found" >&2
+  exit 1
+}
+TOKEN=$("$PASS_BIN" show homelab/grafana/mcp-token 2>/dev/null | head -n1) || {
   echo "mcp-grafana: missing pass entry homelab/grafana/mcp-token" >&2
   exit 1
 }

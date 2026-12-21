@@ -15,9 +15,8 @@ for i in "${HOME}/.shellrc.d"/[0-9][0-9]-*.sh; do
 done
 unset i
 
-# Source zsh-specific configs
-for i in "${HOME}/.zshrc.d"/[0-9][0-9]-*.zsh; do
-  [[ -r "$i" ]] || continue
+# Source zsh-specific configs (N: glob vazio não é erro)
+for i in "${HOME}/.zshrc.d"/[0-9][0-9]-*.zsh(N); do
   source "$i"
 done
 unset i
@@ -56,10 +55,10 @@ zle -N down-line-or-beginning-search
 bindkey "^[[A" up-line-or-beginning-search   # seta pra cima
 bindkey "^[[B" down-line-or-beginning-search # seta pra cima
 
-# Autosuggestions
-# git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Autosuggestions (instalado em ~/.zsh/zsh-autosuggestions)
+[[ -r ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && \
+  source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-# Syntax highlighting (sempre por último)
-# git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.zsh/zsh-syntax-highlighting
-source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Syntax highlighting (instalado em ~/.zsh/zsh-syntax-highlighting), por ultimo
+[[ -r ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
+  source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

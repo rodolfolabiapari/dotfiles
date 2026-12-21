@@ -1,9 +1,10 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode-go/deepseek-v4.1-flash",
-  "instructions": ["~/src/home-repo/hosts/desktop.md"],
+  "instructions": ["{env:OPENCODE_HOST_FILE}"],
   "permissions": [
     { "action": "external_directory", "resource": "$HOME/Documents/obsidian/personal/private/*", "effect": "deny" },
+    { "action": "external_directory", "resource": "$HOME/src/vault/personal/private/*", "effect": "deny" },
 
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "read", "resource": "*.env", "effect": "ask" },
@@ -75,7 +76,7 @@
     { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "allow" }
   ],
   "plugins": [
-    { "package": "/home/rodolfo/.dotfiles/opencode/.config/opencode/plugins/rtk" }
+    { "package": "{env:HOME}/.dotfiles/opencode/.config/opencode/plugins/rtk" }
   ],
 
   "mcp": {
@@ -83,23 +84,22 @@
       "graphify": {
         "type": "local",
         "command": [
-          "/usr/bin/python3",
-          "-m",
-          "graphify.serve",
-          "/home/rodolfo/.graphify/global-graph.json"
-        ]
+          "{env:HOME}/.local/bin/graphify-serve",
+          "{env:HOME}/.graphify/global-graph.json"
+        ],
+        "protocol": "legacy"
       },
       "grafana": {
         "type": "local",
-        "command": ["/home/rodolfo/.local/bin/mcp-grafana"]
+        "command": ["{env:HOME}/.local/bin/mcp-grafana"]
       },
       "forgejo": {
         "type": "local",
-        "command": ["/home/rodolfo/.local/bin/mcp-forgejo"]
+        "command": ["{env:HOME}/.local/bin/mcp-forgejo"]
       },
       "homeassistant": {
         "type": "local",
-        "command": ["/home/rodolfo/.local/bin/mcp-homeassistant"]
+        "command": ["{env:HOME}/.local/bin/mcp-homeassistant"]
       },
       "context7": {
         "type": "remote",

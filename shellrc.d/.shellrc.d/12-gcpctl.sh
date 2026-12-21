@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # gcpctl.sh - gerenciador de contextos gcloud (estilo kubectl/kubectx)
-#
+# Bash 4+ apenas: o zsh usa outra sintaxe (${p,,}, complete) e não deve sourcear.
+
+[[ -n "${ZSH_VERSION:-}" ]] && return 0
+
 # Instalação:
 #   mkdir -p ~/.local/share/gcpctl && cp gcpctl.sh ~/.local/share/gcpctl/
 #   echo 'source ~/.local/share/gcpctl/gcpctl.sh' >> ~/.bashrc

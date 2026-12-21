@@ -81,7 +81,7 @@ PACKAGES=(
 
 # Platform-specific additions
 case "$OS_FAMILY" in
-  macos) PACKAGES+=(gnu-stow coreutils gnu-sed gawk) ;;
+  macos) PACKAGES+=(stow coreutils gnu-sed gawk) ;;
 esac
 
 echo

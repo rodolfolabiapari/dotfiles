@@ -2,7 +2,12 @@
 # Home Assistant MCP: read-only config/template/history/trace inspection.
 set -euo pipefail
 
-TOKEN=$(/usr/bin/pass show homelab/homeassistant/api-key 2>/dev/null | head -n1) || {
+PASS_BIN="${PASS_BIN:-$(command -v pass || true)}"
+[ -n "$PASS_BIN" ] && [ -x "$PASS_BIN" ] || {
+  echo "mcp-homeassistant: pass not found" >&2
+  exit 1
+}
+TOKEN=$("$PASS_BIN" show homelab/homeassistant/api-key 2>/dev/null | head -n1) || {
   echo "mcp-homeassistant: missing pass entry homelab/homeassistant/api-key" >&2
   exit 1
 }
