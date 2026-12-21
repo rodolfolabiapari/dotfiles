@@ -139,7 +139,11 @@ Regras práticas:
 - **tmux**: a config compartilhada aceita dois prefixos (`Ctrl+Space` e
   `Ctrl+b`) e exige tmux 3.8+. Prefixo e binds específicos de máquina ficam em
   `tmux/.config/tmux/local.conf`; o detalhe do conflito `Prefixo + Ctrl+b`
-  está no `tmux/.config/tmux/README.md`.
+  está no `tmux/.config/tmux/README.md`. No macOS o `Ctrl+Space` é
+  interceptado pelos atalhos de Input Sources antes de chegar ao terminal;
+  rode `macos-disable-input-source-hotkeys` uma vez por Mac (script em
+  `scripts/.local/bin`, stowado no PATH) para desabilitar os ids 60/61 e
+  aplicar com `activateSettings -u`.
 - **Arquivos locais não são commitados** (estão no `.gitignore`). Antes de
   commitar, confira `git status` e não inclua `local.*`, `99-local.*`,
   `btop.conf` reescrito pelo btop etc.

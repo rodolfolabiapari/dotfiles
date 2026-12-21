@@ -26,10 +26,24 @@ particularidade:
 - A barra de status mostra `PREFIX (CTRL+SPACE)` como indicador; `Ctrl+b`
   continua funcionando via `prefix2`.
 
-No `macbook-pro` (kitty/macOS), se `Ctrl+Space` não chegar ao tmux, use
-`Ctrl+b`. A preferência de prefixo e qualquer rebind específico de máquina
-devem ir para o arquivo local não versionado `~/.config/tmux/local.conf`
-(carregado pela `tmux.conf` com `source-file -q`), nunca para a `tmux.conf`
+No macOS, o `Ctrl+Space` é capturado pelo sistema como atalho de Input
+Sources (ids `60` e `61` de `com.apple.symbolichotkeys`) antes de chegar ao
+kitty/tmux. Para liberá-lo, rode uma vez por Mac (é manual, não roda no
+bootstrap):
+
+```bash
+macos-disable-input-source-hotkeys
+```
+
+O comando (em `~/.dotfiles/scripts/.local/bin`, stowado no PATH) desabilita
+os dois atalhos de troca de fonte de entrada, faz `defaults import` e aplica
+com `activateSettings -u`; sem isso o WindowServer mantém o registro ativo
+mesmo com o plist já alterado, e `killall SystemUIServer`/`cfprefsd` não
+resolvem. `Ctrl+b` continua funcionando como prefixo alternativo.
+
+A preferência de prefixo e qualquer rebind específico de máquina devem ir
+para o arquivo local não versionado `~/.config/tmux/local.conf` (carregado
+pela `tmux.conf` com `source-file -q`), nunca para a `tmux.conf`
 compartilhada:
 
 ```tmux
