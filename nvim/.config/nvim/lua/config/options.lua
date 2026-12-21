@@ -43,5 +43,10 @@ vim.diagnostic.config({
   underline = { severity = { min = vim.diagnostic.severity.WARN } }, -- só sublinha a partir de WARN
   virtual_text = true, -- mostra o texto do erro inline após a linha
   virtual_lines = false, -- não expande uma linha extra por diagnóstico
-  jump = { float = true }, -- [d / ]d abrem em janela flutuante
+  -- [d / ]d abrem o diagnóstico em float no cursor, sem roubar o foco.
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+    end,
+  },
 })
