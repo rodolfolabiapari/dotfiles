@@ -86,7 +86,8 @@
         "command": [
           "{env:HOME}/.local/bin/graphify-serve",
           "{env:HOME}/.graphify/global-graph.json"
-        ]
+        ],
+        "protocol": "legacy"
       },
       "grafana": {
         "type": "local",
