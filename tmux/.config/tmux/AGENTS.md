@@ -7,7 +7,7 @@ Since this is a tmux configuration repository, there is no traditional build pro
 - **Apply/Reload config**: `tmux source-file ~/.config/tmux/tmux.conf` or press `q` in tmux (bound in config)
 - **Validate syntax**: `tmux -f ~/.config/tmux/tmux.conf start-server` (starts without errors if valid)
 - **Test config**: Start a new tmux session: `tmux -f ~/.config/tmux/tmux.conf new-session`
-- **Check tmux version**: `tmux -V` (requires tmux 3.0+ for full compatibility)
+- **Check tmux version**: `tmux -V` (requires **3.8+**: the config uses `new-pane` floating panes; older versions do not have the command)
 - **Dry-run with verbose**: `tmux -f ~/.config/tmux/tmux.conf -vv new-session` (logs to ~/.tmux logs)
 
 ## Code Style Guidelines
@@ -89,7 +89,9 @@ Since this is a tmux configuration repository, there is no traditional build pro
 - Provide fallbacks when possible
 
 ## Design Principles
-- Keep config portable; avoid absolute paths when possible
+- Keep config portable; this tmux package is shared by Linux desktop, macOS ARM and macOS Intel. Host-specific keys/prefix go in the unversioned `~/.config/tmux/local.conf`, never in `tmux.conf`.
+- Avoid absolutes/OS-specific commands; guard with `if-shell` or use `$HOME`/`#{pane_current_path}`.
 - Use tmux-native features over external scripting
-- Maintain backward compatibility with tmux 2.4+ unless dropping support explicitly
+- Maintain the tmux 3.8+ baseline required by `new-pane`; do not document older support without testing
 - Prefer key combinations that don't conflict with terminal emulator shortcuts
+- Dual prefix setup: `prefix C-Space` and `prefix2 C-b`; remember `bind C-b` occupies Prefix+Ctrl+b for the bashrc floating pane (see README)
