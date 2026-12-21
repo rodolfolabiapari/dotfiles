@@ -84,9 +84,7 @@
       "graphify": {
         "type": "local",
         "command": [
-          "{env:OPENCODE_PYTHON}",
-          "-m",
-          "graphify.serve",
+          "{env:HOME}/.local/bin/graphify-serve",
           "{env:HOME}/.graphify/global-graph.json"
         ]
       },

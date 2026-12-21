@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Inicia o MCP do graphify com o primeiro Python que tenha o pacote graphify.
+set -euo pipefail
+
+for py in "${GRAPHIFY_PYTHON:-}" /usr/bin/python3 /usr/local/bin/python3 \
+  "$(command -v python3 2>/dev/null || true)" \
+  "$(command -v python3.14 2>/dev/null || true)" \
+  "$(command -v python3.13 2>/dev/null || true)"; do
+  [ -n "$py" ] && [ -x "$py" ] || continue
+  if "$py" -c 'import graphify.serve' >/dev/null 2>&1; then
+    exec "$py" -m graphify.serve "$@"
+  fi
+done
+
+echo "graphify-serve: no python with graphify installed" >&2
+exit 1
