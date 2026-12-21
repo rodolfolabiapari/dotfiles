@@ -6,6 +6,12 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/) — symlink farm app
 
 - **git**
 - **GNU stow** — `pacman -S stow` (Arch), `apt install stow` (Debian), `brew install stow` (macOS)
+- **zoxide** — obrigatório nos hosts que usam o pacote `shellrc.d`: o
+  `10-aliases.sh` define `alias cd='z'` para todos eles. Sem zoxide, `cd`
+  falha no shell interativo. O `bootstrap.sh` já pede para instalar zoxide
+  entre os pacotes core; se não instalar, não stowe `shellrc.d`.
+- **tmux >= 3.8** — a config usa `new-pane` e painéis flutuantes (ver
+  `tmux/.config/tmux/README.md`).
 
 The `bootstrap.sh` script installs stow automatically if missing.
 
@@ -88,6 +94,64 @@ make stow    # re-create or refresh symlinks
 ```
 
 > O repositório deve ficar em `~/.dotfiles` para o `make stow` apontar os symlinks para `$HOME`.
+
+## Compatibilidade entre máquinas
+
+Este repositório é compartilhado por três máquinas ativas:
+
+| Máquina | SO | Script de host no `shellrc.d` |
+|---------|----|-------------------------------|
+| desktop (`lxp`) | Linux (Arch/Omarchy) | `60-linux-desktop.sh` |
+| Mac ARM | macOS arm64 | `60-macos-arm.sh` |
+| `macbook-pro` | macOS x86_64 (OCLP) | `60-macos-intel.sh` |
+
+O container `pi` não stowa estes dotfiles (ver `hosts/pi.md` no `home-repo`).
+
+**Regra principal:** um arquivo compartilhado precisa funcionar nas três
+máquinas. Compatibilidade máxima é requisito de toda alteração; não troque um
+comportamento global para resolver um problema de uma máquina só.
+
+Regras práticas:
+
+- **Compartilhado** (`shellrc.d/.shellrc.d/10-*.sh`, `zsh/.zshrc`,
+  `bash/.bashrc`, `tmux/.config/tmux/tmux.conf`, `starship`, `git`, `nvim`,
+  `kitty`, etc.): sem caminho absoluto de máquina (`/Users/...`, `/home/...`),
+  sem prefixo de Homebrew fixo (`/usr/local` vs `/opt/homebrew`), sem depender
+  de comando que só existe em um SO sem `command -v`/`[[ -x ... ]]`, e sem
+  preferência que só faz sentido em um host. Use `$HOME`, `uname -s`/`-m` e
+  guardas no topo.
+- **Shell compartilhado**: o mesmo arquivo roda em zsh e bash; no macOS o bash
+  de sistema é antigo (3.2) e o userland é BSD (`sed`, `date`, `stat`, `cp`,
+  etc. diferentes do GNU). Prefira sintaxe/opções portáveis e teste o
+  arquivo com `zsh -n` e `bash -n`.
+- **Específico de host**: só em `60-*.sh` (cada um tem guard `uname` e
+  `return` cedo no topo), ou em arquivo local não versionado (tabela abaixo).
+  Um `60-*.sh` nunca pode executar efeito colateral fora do seu host/SO.
+- **Preferência de máquina**: vai para o arquivo local correspondente
+  (`tmux/.config/tmux/local.conf`, `shellrc.d/.shellrc.d/99-local.sh`,
+  `zsh/.zshrc.d/99-local.zsh`, `bash/.bashrc.d/99-local.bashrc`), nunca para o
+  arquivo versionado compartilhado. Comece pelo `*.example` da pasta.
+- **`cd` = zoxide é contrato global**: `alias cd='z'` em `10-aliases.sh` é
+  intencional nas três máquinas; `z` e `zi` também existem. Funções que
+  precisam de `cd` literal usam `builtin cd` (ver `10-functions.sh`). Não
+  remova o alias para resolver um caso local, e garanta que zoxide esteja
+  instalado.
+- **tmux**: a config compartilhada aceita dois prefixos (`Ctrl+Space` e
+  `Ctrl+b`) e exige tmux 3.8+. Prefixo e binds específicos de máquina ficam em
+  `tmux/.config/tmux/local.conf`; o detalhe do conflito `Prefixo + Ctrl+b`
+  está no `tmux/.config/tmux/README.md`.
+- **Arquivos locais não são commitados** (estão no `.gitignore`). Antes de
+  commitar, confira `git status` e não inclua `local.*`, `99-local.*`,
+  `btop.conf` reescrito pelo btop etc.
+
+Checklist mental para alteração compartilhada:
+
+1. Funciona no Linux desktop, no macOS ARM e no macOS Intel?
+2. Alguma máquina tem versão diferente de tmux/bash/zsh ou caminho de brew
+   diferente?
+3. Se o comportamento precisa variar, ele está isolado por guard/local file em
+   vez de mudar o default global?
+4. A documentação (este README e os READMEs do pacote) foi atualizada?
 
 ## Arquivos locais por máquina (não versionados)
 

@@ -13,8 +13,7 @@ trap 'rm -f "$HELP_FILE"' EXIT
 # Colunas alinhadas: categoria + atalho (largura fixa) + descrição.
 # A busca filtra qualquer parte da linha.
 cat > "$HELP_FILE" <<'EOF'
-[geral]      Ctrl+Space             prefixo principal (p/ acionar atalhos com prefixo)
-[geral]      Ctrl+b                 prefixo alternativo
+[geral]      Ctrl+Space / Ctrl+b     prefixos (prefix e prefix2; use o que o terminal entregar)
 [geral]      Prefixo + q            recarregar o tmux.conf
 [geral]      Prefixo + :            abrir prompt de comando do tmux
 [geral]      Prefixo + Ctrl+g       este popup de ajuda
@@ -84,7 +83,7 @@ cat > "$HELP_FILE" <<'EOF'
 [persistir]  tmux-plugins --update  atualizar todos os plugins (shell)
 [persistir]  ~/.tmux/resurrect/     onde os saves ficam (a cada 15 min)
 
-[popup]      Prefixo + Ctrl+b       editar ~/.bashrc (nvim) em popup
+[popup]      Prefixo + Ctrl+b       editar ~/.bashrc (nvim) em popup (ocupa o Ctrl+b duplo)
 [popup]      Prefixo + Ctrl+t       terminal bash temporário em popup
 [popup]      Prefixo + Ctrl+o       abrir Obsidian (README.md) em popup
 [popup]      Prefixo + Ctrl+g       este popup de atalhos
@@ -106,7 +105,7 @@ EOF
 
 if command -v gum >/dev/null 2>&1; then
   gum filter \
-    --header "Atalhos do tmux   |   Prefixo: Ctrl+Space   |   digite p/ filtrar" \
+    --header "Atalhos do tmux   |   Prefixos: Ctrl+Space / Ctrl+b   |   digite p/ filtrar" \
     --placeholder "ex: resize, split, sessão, salvar" \
     --prompt "> " \
     --indicator "›" \

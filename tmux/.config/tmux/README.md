@@ -3,9 +3,44 @@
 Configuração pessoal do tmux, versionada no repositório de dotfiles e
 symlinkada em `~/.config/tmux/` pelo GNU Stow.
 
-- Prefixo: `Ctrl+Space` (alternativo: `Ctrl+b`)
+- Prefixos: `Ctrl+Space` (`prefix`) e `Ctrl+b` (`prefix2`) — os dois acionam
+  atalhos; use o que o terminal da máquina entregar ao tmux.
 - Recarregar a config: `prefixo + q`
 - Atalhos: popup com `prefixo + Ctrl+g` (`atalhos.sh`)
+- Requer **tmux >= 3.8** (a config usa `new-pane` e painéis flutuantes; tmux
+  antigo ignora ou rejeita esses binds).
+
+### Prefixos e conflito com `Ctrl+b`
+
+O `tmux.conf` versionado define `set -g prefix C-Space` e
+`set -g prefix2 C-b`. Em qualquer host os dois funcionam como prefixo. Há uma
+particularidade:
+
+- `bind C-b` na tabela de prefixo abre o painel flutuante do `~/.bashrc`.
+- Portanto `Ctrl+b` + tecla normal (ex.: `Ctrl+b + Ctrl+o`, `Ctrl+b + c`)
+  funciona.
+- Porém `Ctrl+b` duas vezes (que enviaria o prefixo literal) acaba abrindo o
+  painel do bashrc quando `Ctrl+b` é o prefixo em uso.
+- Com `Ctrl+Space` como prefixo, `Ctrl+Space` duas vezes envia o prefixo
+  literal (`bind C-Space send-prefix`).
+- A barra de status mostra `PREFIX (CTRL+SPACE)` como indicador; `Ctrl+b`
+  continua funcionando via `prefix2`.
+
+No `macbook-pro` (kitty/macOS), se `Ctrl+Space` não chegar ao tmux, use
+`Ctrl+b`. A preferência de prefixo e qualquer rebind específico de máquina
+devem ir para o arquivo local não versionado `~/.config/tmux/local.conf`
+(carregado pela `tmux.conf` com `source-file -q`), nunca para a `tmux.conf`
+compartilhada:
+
+```tmux
+# ~/.config/tmux/local.conf — exemplo para usar Ctrl+b como prefixo principal
+# set -g prefix C-b
+# set -g prefix2 C-Space
+# bind C-b send-prefix   # substitui o bind C-b original (painel do bashrc)
+```
+
+Ao trocar `prefix`/`prefix2`, confira se o bind `C-b` do bashrc ainda é
+desejado ou mova-o para outra tecla no local.conf.
 
 ## Instalação em máquina nova
 
