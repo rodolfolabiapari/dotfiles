@@ -122,7 +122,7 @@
 # Help, status, init e http
 # =============================================================================
 [help]
-  autocorrect = true
+  autocorrect = 20
 
 [init]
   defaultBranch = master
