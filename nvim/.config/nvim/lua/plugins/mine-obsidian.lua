@@ -19,6 +19,7 @@ return {
     version = "*",
     lazy = true,
     ft = "markdown",
+    cmd = "Obsidian",
     event = { "VimEnter" },
     dependencies = { "nvim-lua/plenary.nvim" },
     ---@module "obsidian"

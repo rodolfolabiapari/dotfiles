@@ -49,3 +49,7 @@ vault_remain() {
 aws_remain() {
   command aws_remain
 }
+
+abrir-mrs() {
+  pbpaste | grep -Eo 'https://[^[:space:]]+/merge_requests/[0-9]+' | xargs open -a "Google Chrome"
+}
