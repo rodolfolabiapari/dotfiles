@@ -180,6 +180,31 @@ estendido e o tmux decodifica. Ao adicionar novos bindings, lembrar:
 - Verificação: `tmux list-clients -F '#{client_termfeatures}'` e
   `tmux list-keys -T root | grep C-M-S`.
 
+## Popup do Obsidian (`prefixo + Ctrl+o`)
+
+Abre um pane flutuante (75% x 75%) rodando `obsidian.sh`: lista os `.md` do
+vault pessoal com `fzf` (preview com `bat`, ou `sed` se não houver `bat`) e
+abre o escolhido no `nvim`. Esc fecha o popup sem abrir nada. Em popup, o
+script roda com o diretório do vault, então links `[[...]]` e comandos do
+`obsidian.nvim` funcionam.
+
+O vault muda de máquina para máquina; `obsidian.sh` usa o primeiro diretório
+que existir, nesta ordem:
+
+1. opção do tmux `@obsidian_vault` (definida em `~/.config/tmux/local.conf`);
+2. variável `OBSIDIAN_VAULT` (exportada no `~/.shellrc.d` do host);
+3. `~/src/vault/personal` (layout padrão);
+4. `~/Documents/obsidian/personal` (layout antigo do desktop).
+
+Para fixar o vault numa máquina, no `local.conf`:
+
+```tmux
+set -g @obsidian_vault "~/caminho/do/vault"
+```
+
+Requer `fzf` e `nvim`; `fd` (senão usa `find`) e `bat` (senão usa `sed`) são
+opcionais.
+
 ## Onde ficam os arquivos
 
 | Caminho | Conteúdo |
@@ -205,5 +230,6 @@ seria `~/.config/tmux/plugins/`).
 |---------|--------|
 | `tmux.conf` | configuração principal |
 | `atalhos.sh` | popup de atalhos (`prefixo + Ctrl+g`) |
+| `obsidian.sh` | seletor rápido do vault Obsidian (`prefixo + Ctrl+o`) |
 | `local.conf.example` | modelo dos overrides locais |
 | `AGENTS.md` | diretrizes para agentes/contribuição |

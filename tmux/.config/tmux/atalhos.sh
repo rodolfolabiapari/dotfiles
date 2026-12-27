@@ -85,7 +85,7 @@ cat > "$HELP_FILE" <<'EOF'
 
 [popup]      Prefixo + Ctrl+b       editar ~/.bashrc (nvim) em popup (ocupa o Ctrl+b duplo)
 [popup]      Prefixo + Ctrl+t       terminal bash temporário em popup
-[popup]      Prefixo + Ctrl+o       abrir Obsidian (README.md) em popup
+[popup]      Prefixo + Ctrl+o       buscar nota no vault Obsidian (fzf + nvim) em popup
 [popup]      Prefixo + Ctrl+g       este popup de atalhos
 
 [copia]      Prefixo + [            entrar no modo de cópia (scroll)
