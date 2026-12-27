@@ -41,3 +41,17 @@ hl.on("workspace.created", function(ws)
     hl.exec_cmd("uwsm-app -- kitty --class=quickterm", { workspace = QUICKTERM .. " silent" })
   end
 end)
+
+-- Obsidian scratchpad: workspace especial, alternado com SUPER + ALT + O
+-- (e SUPER + SHIFT + O). A janela é criada sob demanda no primeiro toggle e
+-- toda janela do Obsidian fica presa nesse workspace; o bind está em
+-- bindings.lua.
+local OBSIDIAN = "special:obsidian"
+
+o.window("md\\.obsidian\\.Obsidian", { workspace = OBSIDIAN .. " silent" })
+
+hl.on("workspace.created", function(ws)
+  if ws and ws.name == OBSIDIAN and ws.is_empty then
+    hl.exec_cmd("uwsm-app -- obsidian --force_low_power_gpu", { workspace = OBSIDIAN .. " silent" })
+  end
+end)

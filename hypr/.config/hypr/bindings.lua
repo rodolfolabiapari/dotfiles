@@ -78,6 +78,15 @@ end
 -- A janela é criada sob demanda em hyprland.lua (app-id quickterm)
 -- ═══════════════════════════════════════════════════════════════════════════════
 o.bind("SUPER + ALT + T", "Kitty flutuante (quick)", hl.dsp.workspace.toggle_special("quickterm"))
+
+-- ═══════════════════════════════════════════════════════════════════════════════
+-- Obsidian scratchpad: workspace especial, janela criada sob demanda em
+-- hyprland.lua (classe md.obsidian.Obsidian). SUPER + ALT + O é o atalho novo;
+-- ORIGINAL: SUPER + SHIFT + O era "Obsidian" (abrir/focar o app) e agora
+-- alterna o mesmo painel, para o app não abrir fora do scratchpad.
+-- ═══════════════════════════════════════════════════════════════════════════════
+o.bind("SUPER + ALT + O", "Obsidian (scratchpad)", hl.dsp.workspace.toggle_special("obsidian"))
+o.rebind("SUPER + SHIFT + O", "Obsidian (scratchpad)", hl.dsp.workspace.toggle_special("obsidian"))
 -- omarchy-which-key:begin
 local omarchy_which_key_codes = {
   [37] = { name = "ctrl_1", bit = 4 },
